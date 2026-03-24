@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CASAL ANDALUZ - VIRAL SHORTS (Instagram + Facebook)</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0e27 0%, #16213e 100%);
+            color: #fff;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            color: #C9A961;
+            font-size: 42px;
+            margin-bottom: 15px;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        
+        .platform-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .platform-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #444;
+            padding: 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+        
+        .platform-card.active {
+            background: rgba(201, 169, 97, 0.2);
+            border-color: #C9A961;
+            box-shadow: 0 0 20px rgba(201, 169, 97, 0.3);
+        }
+        
+        .platform-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        
+        .platform-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+        
+        .platform-spec {
+            font-size: 12px;
+            color: #aaa;
+        }
+        
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr 1.5fr;
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .panel {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid #444;
+            padding: 25px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .panel-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #C9A961;
+            margin-bottom: 18px;
+            border-bottom: 2px solid #C9A961;
+            padding-bottom: 10px;
+        }
+        
+        label {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: #aaa;
+            text-transform: uppercase;
+            margin: 12px 0 6px 0;
+            letter-spacing: 0.5px;
+        }
+        
+        input[type="file"],
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #555;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-size: 12px;
+            font-family: inherit;
+            margin-bottom: 12px;
+            transition: all 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #C9A961;
+            background: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 0 10px rgba(201, 169, 97, 0.2);
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #C9A961 0%, #b89450 100%);
+            color: #000;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(201, 169, 97, 0.4);
+        }
+        
+        .btn-secondary {
+            background: rgba(102, 187, 106, 0.2);
+            color: #66bb6a;
+            border: 1px solid #66bb6a;
+            font-size: 11px;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(102, 187, 106, 0.3);
+        }
+        
+        .media-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+            gap: 8px;
+            margin: 12px 0;
+            max-height: 250px;
+            overflow-y: auto;
+            padding: 8px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 6px;
+        }
+        
+        .media-item {
+            aspect-ratio: 1;
+            border-radius: 6px;
+            border: 2px solid #555;
+            cursor: pointer;
+            overflow: hidden;
+            background: #000;
+            transition: all 0.3s;
+        }
+        
+        .media-item img,
+        .media-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .media-item.selected {
+            border-color: #C9A961;
+            box-shadow: 0 0 15px rgba(201, 169, 97, 0.5);
+        }
+        
+        .media-count {
+            font-size: 10px;
+            color: #aaa;
+            margin-top: 8px;
+        }
+        
+        .shorts-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .short-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 10px;
+            border-left: 3px solid #C9A961;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 11px;
+        }
+        
+        .short-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .short-item.selected {
+            background: rgba(201, 169, 97, 0.15);
+        }
+        
+        .short-item-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: #C9A961;
+            margin-bottom: 3px;
+        }
+        
+        .short-item-text {
+            font-size: 10px;
+            color: #aaa;
+            line-height: 1.3;
+        }
+        
+        .preview-frame {
+            width: 100%;
+            aspect-ratio: 9/16;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 3px solid #C9A961;
+            background: #000;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.8);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .preview-content {
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 20px;
+            color: white;
+            text-shadow: 3px 3px 15px rgba(0,0,0,0.9);
+            text-align: center;
+            position: relative;
+        }
+        
+        .preview-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.6));
+            z-index: 1;
+        }
+        
+        .preview-hook {
+            font-size: 32px;
+            font-weight: 900;
+            line-height: 1.1;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+        }
+        
+        .preview-cta {
+            background: #C9A961;
+            color: #000;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 12px;
+            z-index: 2;
+        }
+        
+        .editor-section {
+            background: rgba(0,0,0,0.3);
+            padding: 12px;
+            border-radius: 6px;
+            margin-top: 12px;
+        }
+        
+        .editor-section label {
+            margin-top: 0;
+            font-size: 10px;
+        }
+        
+        .editor-section textarea,
+        .editor-section input {
+            font-size: 11px;
+            padding: 10px;
+        }
+        
+        .format-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .format-btn {
+            padding: 8px !important;
+            font-size: 10px !important;
+            background: rgba(102, 187, 106, 0.2) !important;
+            color: #66bb6a !important;
+            border: 1px solid #66bb6a !important;
+        }
+        
+        .format-btn.active {
+            background: rgba(102, 187, 106, 0.5) !important;
+        }
+        
+        @media (max-width: 1200px) {
+            .main-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎬 CASAL ANDALUZ VIRAL SHORTS</h1>
+        </header>
+        
+        <!-- PLATFORM SELECTOR -->
+        <div class="platform-selector">
+            <div class="platform-card active" onclick="setPlatform('instagram')">
+                <div class="platform-icon">📱</div>
+                <div class="platform-title">Instagram</div>
+                <div class="platform-spec">Reels: 1080x1920px (9:16)</div>
+                <div class="platform-spec">15-60 segundos</div>
+            </div>
+            
+            <div class="platform-card" onclick="setPlatform('facebook')">
+                <div class="platform-icon">👥</div>
+                <div class="platform-title">Facebook</div>
+                <div class="platform-spec">Videos: 1200x675px (16:9)</div>
+                <div class="platform-spec">30-120 segundos</div>
+            </div>
+        </div>
+        
+        <!-- MAIN GRID -->
+        <div class="main-grid">
+            <!-- PANEL 1: MEDIA -->
+            <div class="panel">
+                <div class="panel-title">📸 Medios</div>
+                
+                <label>Carga múltiples imágenes/videos</label>
+                <input type="file" id="multiMediaInput" accept="video/*,image/*" multiple onchange="loadMultipleMedia()">
+                
+                <div class="media-gallery" id="mediaGallery">
+                    <div style="grid-column: 1/-1; text-align: center; color: #999; font-size: 11px; padding: 15px;">
+                        Sin medios
+                    </div>
+                </div>
+                
+                <div class="media-count" id="mediaCount">0 medios</div>
+                
+                <button class="btn-secondary" onclick="clearAllMedia()">🗑️ Limpiar</button>
+                
+                <label style="margin-top: 15px;">Tema</label>
+                <select id="themeSelect">
+                    <option value="tour">🎬 Tour Virtual</option>
+                    <option value="luxury">✨ Lujo</option>
+                    <option value="investment">💰 Inversión</option>
+                    <option value="urgency">⏰ Urgencia</option>
+                    <option value="lifestyle">🌟 Lifestyle</option>
+                </select>
+                
+                <button class="btn-primary" onclick="generateAllShorts()">⚡ Generar</button>
+            </div>
+            
+            <!-- PANEL 2: LISTA DE SHORTS -->
+            <div class="panel">
+                <div class="panel-title">🎬 Shorts</div>
+                
+                <div class="shorts-list" id="shortsList">
+                    <div style="text-align: center; color: #999; font-size: 11px; padding: 20px;">
+                        Genera shorts primero
+                    </div>
+                </div>
+            </div>
+            
+            <!-- PANEL 3: EDITOR Y PREVIEW -->
+            <div class="panel">
+                <div class="panel-title">✏️ Editor</div>
+                
+                <div class="preview-frame" id="previewFrame">
+                    <div class="preview-content" id="previewContent">
+                        <div class="preview-hook">SELECCIONA</div>
+                        <div class="preview-cta">AGENDAR</div>
+                    </div>
+                </div>
+                
+                <div class="editor-section">
+                    <label>Hook (Texto Principal)</label>
+                    <textarea id="editHook" placeholder="Edita aquí..." style="min-height: 50px;"></textarea>
+                    
+                    <label style="margin-top: 8px;">CTA (Botón)</label>
+                    <input type="text" id="editCta" placeholder="Edita aquí...">
+                    
+                    <button class="btn-secondary" onclick="updateSelectedShort()" style="margin-top: 8px; font-size: 10px;">
+                        💾 Guardar
+                    </button>
+                </div>
+                
+                <label style="margin-top: 15px;">Descargar Formato</label>
+                <div class="format-selector">
+                    <button class="format-btn active" onclick="selectFormat('html')">HTML</button>
+                    <button class="format-btn" onclick="selectFormat('svg')">SVG</button>
+                    <button class="format-btn" onclick="selectFormat('json')">JSON</button>
+                </div>
+                
+                <button class="btn-primary" onclick="downloadSelected()">📥 Descargar Actual</button>
+                <button class="btn-primary" onclick="downloadAllShorts()">📦 Descargar TODO</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let mediaFiles = [];
+        let shortsData = [];
+        let selectedShortIndex = null;
+        let currentPlatform = 'instagram';
+        let selectedFormat = 'html';
+        
+        const platformSpecs = {
+            instagram: { width: 1080, height: 1920, ratio: '9:16', name: 'Instagram Reel' },
+            facebook: { width: 1200, height: 675, ratio: '16:9', name: 'Facebook Video' }
+        };
+        
+        const hookTemplates = {
+            tour: ["¿QUIÉN MERECE ESTO? TÚ", "TOUR POR TU NUEVO HOGAR", "ESTO NO ES COMÚN", "DESCUBRE TU PARAÍSO", "ARQUITECTURA DE ENSUEÑO"],
+            luxury: ["LUJO EN CUMBAYÁ", "DONDE VIVE LA ÉLITE", "ESTILO EUROPEO", "DISEÑO PREMIUM", "VIVE DIFERENTE"],
+            investment: ["INVERSIÓN INTELIGENTE", "PLUSVALÍA GARANTIZADA", "TU DINERO TRABAJA", "MERCADO EN ALZA", "ACTIVO FINANCIERO"],
+            urgency: ["SOLO 3 DISPONIBLES", "ÚLTIMAS UNIDADES", "¿ESPERAS O COMPRAS?", "MAÑANA SE AGOTAN", "AHORA O NUNCA"],
+            lifestyle: ["ESTILO DE VIDA PREMIUM", "COMUNIDAD SELECTA", "TU MEJOR VERSIÓN", "LUJO COTIDIANO", "VIVE SIN LÍMITES"]
+        };
+        
+        const ctaTemplates = ["AGENDAR AHORA", "VER MÁS", "CONTACTAR", "DESCUBRIR", "VISITAR"];
+        
+        function setPlatform(platform) {
+            currentPlatform = platform;
+            document.querySelectorAll('.platform-card').forEach(card => card.classList.remove('active'));
+            event.target.closest('.platform-card').classList.add('active');
+            if (selectedShortIndex !== null) renderPreview();
+        }
+        
+        function selectFormat(format) {
+            selectedFormat = format;
+            document.querySelectorAll('.format-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        function loadMultipleMedia() {
+            const input = document.getElementById('multiMediaInput');
+            mediaFiles = [];
+            Array.from(input.files).forEach(file => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    mediaFiles.push({
+                        src: e.target.result,
+                        type: file.type.includes('video') ? 'video' : 'image'
+                    });
+                    renderMediaGallery();
+                    document.getElementById('mediaCount').textContent = `${mediaFiles.length} medios`;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+        
+        function renderMediaGallery() {
+            const gallery = document.getElementById('mediaGallery');
+            gallery.innerHTML = '';
+            if (mediaFiles.length === 0) {
+                gallery.innerHTML = '<div style="grid-column: 1/-1; text-align: center; color: #999; font-size: 11px; padding: 15px;">Sin medios</div>';
+                return;
+            }
+            mediaFiles.forEach((media, idx) => {
+                const item = document.createElement('div');
+                item.className = 'media-item';
+                item.innerHTML = media.type === 'video' 
+                    ? `<video src="${media.src}"></video>`
+                    : `<img src="${media.src}">`;
+                gallery.appendChild(item);
+            });
+        }
+        
+        function clearAllMedia() {
+            mediaFiles = [];
+            shortsData = [];
+            selectedShortIndex = null;
+            document.getElementById('multiMediaInput').value = '';
+            renderMediaGallery();
+            document.getElementById('mediaCount').textContent = '0 medios';
+            document.getElementById('shortsList').innerHTML = '<div style="text-align: center; color: #999; font-size: 11px; padding: 20px;">Genera shorts</div>';
+        }
+        
+        function generateAllShorts() {
+            if (mediaFiles.length === 0) {
+                alert('⚠️ Carga medios primero');
+                return;
+            }
+            
+            const theme = document.getElementById('themeSelect').value;
+            const hooks = hookTemplates[theme];
+            
+            shortsData = mediaFiles.map((media, idx) => ({
+                hook: hooks[idx % hooks.length],
+                cta: ctaTemplates[idx % ctaTemplates.length],
+                media: media,
+                theme: theme
+            }));
+            
+            renderShortsList();
+            selectShort(0);
+        }
+        
+        function renderShortsList() {
+            const list = document.getElementById('shortsList');
+            list.innerHTML = shortsData.map((short, idx) => `
+                <div class="short-item" onclick="selectShort(${idx})">
+                    <div class="short-item-title">Short #${idx + 1}</div>
+                    <div class="short-item-text">"${short.hook}"</div>
+                </div>
+            `).join('');
+        }
+        
+        function selectShort(idx) {
+            selectedShortIndex = idx;
+            document.querySelectorAll('.short-item').forEach((item, i) => {
+                item.classList.toggle('selected', i === idx);
+            });
+            const short = shortsData[idx];
+            document.getElementById('editHook').value = short.hook;
+            document.getElementById('editCta').value = short.cta;
+            renderPreview();
+        }
+        
+        function renderPreview() {
+            const short = shortsData[selectedShortIndex];
+            const content = document.getElementById('previewContent');
+            const specs = platformSpecs[currentPlatform];
+            content.style.backgroundImage = `url('${short.media.src}')`;
+            content.innerHTML = `
+                <div style="z-index: 2;"></div>
+                <div class="preview-hook">${short.hook}</div>
+                <div class="preview-cta">${short.cta}</div>
+            `;
+            const frame = document.getElementById('previewFrame');
+            frame.style.aspectRatio = specs.ratio.replace(':', '/');
+        }
+        
+        function updateSelectedShort() {
+            if (selectedShortIndex === null) return;
+            shortsData[selectedShortIndex].hook = document.getElementById('editHook').value;
+            shortsData[selectedShortIndex].cta = document.getElementById('editCta').value;
+            renderPreview();
+            alert('✅ Guardado');
+        }
+        
+        function downloadSelected() {
+            if (selectedShortIndex === null) {
+                alert('⚠️ Selecciona un short');
+                return;
+            }
+            
+            const short = shortsData[selectedShortIndex];
+            const specs = platformSpecs[currentPlatform];
+            
+            if (selectedFormat === 'html') {
+                downloadAsHTML(short, specs);
+            } else if (selectedFormat === 'svg') {
+                downloadAsSVG(short, specs);
+            } else if (selectedFormat === 'json') {
+                downloadAsJSON(short, specs);
+            }
+        }
+        
+        function downloadAsHTML(short, specs) {
+            const html = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>${specs.name} - Editable</title>
+    <style>
+        body { margin: 0; padding: 0; font-family: Arial; }
+        .frame {
+            width: ${specs.width}px;
+            height: ${specs.height}px;
+            background-image: url('data:image/jpeg;base64,...');
+            background-size: cover;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 40px 20px;
+            box-sizing: border-box;
+            color: white;
+            text-shadow: 3px 3px 15px rgba(0,0,0,0.9);
+        }
+        .hook { font-size: 36px; font-weight: 900; text-transform: uppercase; text-align: center; }
+        .cta { background: #C9A961; color: #000; padding: 14px 28px; border-radius: 8px; font-weight: 700; }
+    </style>
+</head>
+<body>
+    <div class="frame">
+        <div></div>
+        <div class="hook" contenteditable="true">${short.hook}</div>
+        <div class="cta" contenteditable="true">${short.cta}</div>
+    </div>
+    <p style="margin-top: 20px; font-size: 12px; color: #666;">
+        ✏️ Puedes editar haciendo CLICK en los textos. 
+        📸 Para agregar imagen, actualiza la URL en background-image.
+        💾 Guarda con CTRL+S o copia el código.
+    </p>
+</body>
+</html>`;
+            
+            downloadFile(html, `short-${selectedShortIndex + 1}.html`, 'text/html');
+        }
+        
+        function downloadAsSVG(short, specs) {
+            const svg = `<svg width="${specs.width}" height="${specs.height}" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+        <style>
+            .hook-text { font-size: 48px; font-weight: 900; fill: white; text-anchor: middle; text-shadow: 3px 3px 15px rgba(0,0,0,0.9); }
+            .cta-text { font-size: 18px; font-weight: 700; fill: black; text-anchor: middle; }
+        </style>
+    </defs>
+    <rect width="${specs.width}" height="${specs.height}" fill="url(#bgImage)"/>
+    <text class="hook-text" x="${specs.width/2}" y="${specs.height/2}" contenteditable="true">${short.hook}</text>
+    <rect x="${specs.width/2 - 80}" y="${specs.height - 100}" width="160" height="50" fill="#C9A961" rx="8"/>
+    <text class="cta-text" x="${specs.width/2}" y="${specs.height - 72}" contenteditable="true">${short.cta}</text>
+</svg>`;
+            
+            downloadFile(svg, `short-${selectedShortIndex + 1}.svg`, 'image/svg+xml');
+        }
+        
+        function downloadAsJSON(short, specs) {
+            const data = {
+                platform: currentPlatform,
+                dimensions: specs,
+                content: {
+                    hook: short.hook,
+                    cta: short.cta
+                },
+                instructions: "Importa este JSON en Canva o tu editor de diseño"
+            };
+            
+            downloadFile(JSON.stringify(data, null, 2), `short-${selectedShortIndex + 1}.json`, 'application/json');
+        }
+        
+        function downloadAllShorts() {
+            if (shortsData.length === 0) {
+                alert('⚠️ Genera shorts primero');
+                return;
+            }
+            
+            const zip = new JSZip();
+            const specs = platformSpecs[currentPlatform];
+            
+            shortsData.forEach((short, idx) => {
+                zip.file(`short-${idx + 1}.json`, JSON.stringify({
+                    index: idx + 1,
+                    platform: currentPlatform,
+                    hook: short.hook,
+                    cta: short.cta
+                }, null, 2));
+            });
+            
+            zip.generateAsync({type:"blob"}).then(content => {
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(content);
+                link.download = `CASAL_SHORTS_${currentPlatform}.zip`;
+                link.click();
+            });
+        }
+        
+        function downloadFile(content, filename, mimeType) {
+            const blob = new Blob([content], {type: mimeType});
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = filename;
+            link.click();
+        }
+    </script>
+</body>
+</html>`;
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMediaGallery();
+        });
+    </script>
+</body>
+</html>
