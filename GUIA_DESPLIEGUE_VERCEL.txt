@@ -1,0 +1,237 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║     🚀 CÓMO COMPARTIR TU APP DE SHORTS VIRALES CON OTRAS PERSONAS             ║
+║              (Opción más fácil: Vercel - 100% GRATIS)                         ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+═════════════════════════════════════════════════════════════════════════════════
+
+OPCIÓN 1: DESPLEGAR EN VERCEL (Recomendado - GRATIS)
+─────────────────────────────────────────────────────────────────────────────────
+
+¿Qué es Vercel?
+  • Plataforma gratuita para alojar aplicaciones web
+  • Tu app estará disponible 24/7
+  • URL pública que puedes compartir
+  • Muy fácil de usar
+
+PASO 1: Crear cuenta en Vercel
+  1. Ve a: https://vercel.com
+  2. Click "Sign up"
+  3. Puedes usar tu email de Google o GitHub
+  4. Completa el formulario básico
+  5. ✅ Cuenta creada
+
+PASO 2: Subir tu código a GitHub (Vercel lo requiere)
+  1. Ve a: https://github.com
+  2. Si no tienes cuenta, crea una (gratis)
+  3. Click "+" → "New repository"
+  4. Nombre: "casal-viral-shorts"
+  5. Descripción: "Generador de Shorts Virales"
+  6. Click "Create repository"
+
+PASO 3: Subir archivos a GitHub
+  1. En tu repositorio recién creado, click "Add file" → "Upload files"
+  2. Sube estos archivos:
+     ✓ package.json
+     ✓ server.js
+     ✓ vercel.json (ver abajo)
+     ✓ public/index.html (ver abajo)
+  3. Click "Commit changes"
+
+PASO 4: Conectar Vercel a tu repositorio
+  1. En Vercel, click "New Project"
+  2. Click "Import Git Repository"
+  3. Busca "casal-viral-shorts"
+  4. Click para importar
+  5. Vercel auto-detectará Node.js
+  6. Click "Deploy"
+  7. ¡LISTO! Tu app tendrá una URL como:
+     https://casal-viral-shorts.vercel.app
+
+PASO 5: Compartir la URL
+  • Puedes compartir: https://casal-viral-shorts.vercel.app
+  • Cualquiera puede acceder desde cualquier dispositivo
+  • Sin instalación, solo necesitan un navegador
+
+═════════════════════════════════════════════════════════════════════════════════
+
+OPCIÓN 2: USAR NETLIFY (Alternativa GRATIS)
+─────────────────────────────────────────────────────────────────────────────────
+
+Similar a Vercel:
+  1. Ve a: https://netlify.com
+  2. Click "Sign up"
+  3. Conecta tu repositorio de GitHub
+  4. Click "Deploy site"
+  5. Netlify genera una URL pública automáticamente
+
+═════════════════════════════════════════════════════════════════════════════════
+
+OPCIÓN 3: CORRER LOCALMENTE Y COMPARTIR CON NGROK (Rápido)
+─────────────────────────────────────────────────────────────────────────────────
+
+Si quieres compartir AHORA mismo mientras desarrollas:
+
+PASO 1: Instalar Node.js
+  1. Ve a: https://nodejs.org
+  2. Descarga la versión LTS
+  3. Instala normalmente
+  4. Abre terminal/cmd
+
+PASO 2: Clonar tu repositorio
+  En terminal:
+  git clone https://github.com/TU_USUARIO/casal-viral-shorts.git
+  cd casal-viral-shorts
+
+PASO 3: Instalar dependencias
+  npm install
+
+PASO 4: Correr servidor
+  npm start
+  
+  Deberías ver:
+  🚀 CASAL VIRAL SHORTS activo en http://localhost:3000
+
+PASO 5: Instalar Ngrok
+  1. Ve a: https://ngrok.com
+  2. Descarga Ngrok
+  3. En terminal, navega a donde instalaste Ngrok
+  4. Ejecuta:
+     ./ngrok http 3000
+  
+  Te dará una URL como:
+  https://abc123xyz.ngrok.io
+  
+  ¡Esa URL puedes compartir!
+
+═════════════════════════════════════════════════════════════════════════════════
+
+ARCHIVOS QUE NECESITAS CREAR
+─────────────────────────────────────────────────────────────────────────────────
+
+ARCHIVO 1: vercel.json
+(Coloca en raíz del proyecto)
+
+{
+  "buildCommand": "npm install",
+  "functions": {
+    "server.js": {
+      "runtime": "nodejs18.x"
+    }
+  }
+}
+
+ARCHIVO 2: public/index.html
+(El HTML de tu aplicación completo)
+
+[Ver abajo para código completo]
+
+═════════════════════════════════════════════════════════════════════════════════
+
+ESTRUCTURA DEL PROYECTO
+─────────────────────────────────────────────────────────────────────────────────
+
+casal-viral-shorts/
+├── package.json
+├── server.js
+├── vercel.json
+└── public/
+    └── index.html
+
+═════════════════════════════════════════════════════════════════════════════════
+
+PASOS RESUMIDOS PARA COMPARTIR
+─────────────────────────────────────────────────────────────────────────────────
+
+1. ✅ Crear cuenta en Vercel.com (5 minutos)
+2. ✅ Crear cuenta en GitHub.com (5 minutos)
+3. ✅ Subir carpeta del proyecto a GitHub (10 minutos)
+4. ✅ Conectar Vercel a GitHub (5 minutos)
+5. ✅ Dejar que Vercel depliegue automáticamente (2 minutos)
+6. ✅ Compartir URL pública (instantáneo)
+
+TOTAL: 25 minutos
+
+═════════════════════════════════════════════════════════════════════════════════
+
+CÓMO COMPARTIR LA URL
+─────────────────────────────────────────────────────────────────────────────────
+
+Tu URL será algo como:
+https://casal-viral-shorts.vercel.app
+
+Puedes compartirla por:
+  📱 WhatsApp
+  📧 Email
+  🔗 Redes sociales
+  💬 Telegram
+  📎 En tu web/portafolio
+
+Tus colegas/clientes solo necesitan:
+  ✓ Navegador web (Chrome, Safari, Firefox, Edge)
+  ✓ Conexión a internet
+  ✓ Eso es TODO
+
+═════════════════════════════════════════════════════════════════════════════════
+
+VENTAJAS DE VERCEL
+─────────────────────────────────────────────────────────────────────────────────
+
+✅ 100% GRATIS
+✅ Sin límite de usuarios
+✅ Dominio gratuito (casal-viral-shorts.vercel.app)
+✅ HTTPS automático (seguro)
+✅ Actualizaciones automáticas (solo hace push a GitHub)
+✅ Rápido (CDN global)
+✅ Escalable (si crece, Vercel lo maneja)
+✅ Sin códigos de API complicados
+✅ Panel de administración intuitivo
+✅ Soporte de Node.js, Next.js, etc.
+
+═════════════════════════════════════════════════════════════════════════════════
+
+SI ALGO FALLA
+─────────────────────────────────────────────────────────────────────────────────
+
+❌ "No me aparece el botón Deploy"
+   → Asegúrate de estar logueado en Vercel
+   → Conectaste GitHub a tu cuenta Vercel?
+
+❌ "El código no se actualiza"
+   → Esperá 2-3 minutos (Vercel redeploy automáticamente)
+   → O haz un nuevo push a GitHub
+
+❌ "Dice 'Build error'"
+   → Revisa el código de package.json
+   → Asegúrate que package.json esté en la raíz
+   → Vercel mostrará logs del error (úsalos para debug)
+
+═════════════════════════════════════════════════════════════════════════════════
+
+PRÓXIMOS PASOS
+─────────────────────────────────────────────────────────────────────────────────
+
+1. Crear cuenta Vercel
+2. Crear repositorio GitHub
+3. Subir archivos
+4. Deploy
+5. ¡Compartir URL!
+
+La app funcionará igual que localmente, pero EN INTERNET.
+
+═════════════════════════════════════════════════════════════════════════════════
+
+¿PREGUNTAS?
+─────────────────────────────────────────────────────────────────────────────────
+
+Comunidades para ayuda:
+  • Vercel Community: https://vercel.community
+  • GitHub Discussions: https://github.com/discussions
+  • Stack Overflow: https://stackoverflow.com
+
+═════════════════════════════════════════════════════════════════════════════════
+
+Creado para CASAL ANDALUZ - 2026
+Guía de Despliegue de Aplicaciones
+
+═════════════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,227 @@
+╔════════════════════════════════════════════════════════════════════════════════╗
+║              🚀 CASAL VIRAL SHORTS - 3 FORMAS DE COMPARTIR                    ║
+║                         (Elige la que prefieras)                              ║
+╚════════════════════════════════════════════════════════════════════════════════╝
+
+═════════════════════════════════════════════════════════════════════════════════
+
+⚡ OPCIÓN 1: COMPARTIR HOY EN 5 MINUTOS (Ngrok)
+─────────────────────────────────────────────────────────────────────────────────
+
+PARA: Demostración rápida a un cliente/colega
+
+PASOS:
+  1. Descarga Ngrok: https://ngrok.com/download
+  2. Instala Node.js: https://nodejs.org
+  3. En terminal:
+     
+     npm install
+     npm start
+     
+  4. En otra terminal:
+     ./ngrok http 3000
+     
+  5. Copia la URL que aparece (ej: https://abc123xyz.ngrok.io)
+  6. ¡Comparte esa URL!
+
+VENTAJAS:
+  ✅ Muy rápido (5 minutos)
+  ✅ No requiere cuenta en servicios
+  ✅ Perfecto para demos
+  
+DESVENTAJAS:
+  ❌ URL cambia cada vez (si cierras Ngrok)
+  ❌ Solo funciona mientras tu computadora está encendida
+  ❌ Ngrok gratis tiene limitaciones
+
+═════════════════════════════════════════════════════════════════════════════════
+
+🚀 OPCIÓN 2: VERCEL - PERMANENTE Y GRATIS (Recomendado)
+─────────────────────────────────────────────────────────────────────────────────
+
+PARA: Compartir de forma permanente sin limitaciones
+
+TIEMPO: 30 minutos (primera vez)
+
+PASOS:
+
+PASO 1: Crear cuenta GitHub (si no tienes)
+  → https://github.com
+  → Sign up
+  → Completa datos
+
+PASO 2: Crear repositorio
+  → En GitHub, click "+" → "New repository"
+  → Nombre: "casal-viral-shorts"
+  → Public
+  → Create
+
+PASO 3: Subir archivos a GitHub
+  → En tu repositorio, click "Add file" → "Upload files"
+  → Selecciona estos archivos:
+    • package.json
+    • server.js
+    • vercel.json
+    • public/index.html
+  → Commit
+
+PASO 4: Crear cuenta Vercel
+  → https://vercel.com
+  → Sign up
+  → Usa tu cuenta GitHub (conecta automáticamente)
+
+PASO 5: Desplegar
+  → En Vercel, click "New Project"
+  → Importa tu repositorio "casal-viral-shorts"
+  → Click "Deploy"
+  → ¡LISTO!
+
+RESULTADO:
+  Tu app estará en: https://casal-viral-shorts.vercel.app
+  
+  Puedes compartir esa URL con cualquiera
+
+VENTAJAS:
+  ✅ 100% GRATIS (siempre)
+  ✅ URL permanente
+  ✅ Funciona 24/7 sin tu computadora
+  ✅ Rápido (CDN global)
+  ✅ Automático (cambios en GitHub = actualizaciones automáticas)
+  ✅ Profesional
+  
+DESVENTAJAS:
+  ❌ Requiere 30 minutos la primera vez
+  ❌ Necesitas cuenta GitHub y Vercel
+
+═════════════════════════════════════════════════════════════════════════════════
+
+💻 OPCIÓN 3: ALOJAR EN TU SERVIDOR (Avanzado)
+─────────────────────────────────────────────────────────────────────────────────
+
+PARA: Si tienes un servidor propio (ej: DigitalOcean, Heroku, etc.)
+
+REQUISITOS:
+  • Servidor con Node.js instalado
+  • SSH access al servidor
+  • Dominio propio (opcional)
+
+PASOS (Ejemplo con DigitalOcean):
+  1. Crea una gota en DigitalOcean ($5/mes)
+  2. Conecta por SSH
+  3. Clona el repositorio:
+     git clone https://github.com/TU_USUARIO/casal-viral-shorts.git
+  4. Instala dependencias:
+     npm install
+  5. Inicia con PM2 (para que corra siempre):
+     npm install -g pm2
+     pm2 start server.js
+  6. Accede por tu IP o dominio
+
+VENTAJAS:
+  ✅ Control total
+  ✅ Personalizable
+  ✅ Tu propio dominio
+  
+DESVENTAJAS:
+  ❌ Cuesta dinero ($5-20/mes)
+  ❌ Requiere conocimiento técnico
+  ❌ Tú mantienes el servidor
+
+═════════════════════════════════════════════════════════════════════════════════
+
+🎯 RECOMENDACIÓN: USA VERCEL
+─────────────────────────────────────────────────────────────────────────────────
+
+¿Por qué?
+  • Gratis (sin trucos)
+  • Profesional
+  • Confiable
+  • Fácil
+  • Rápido
+  • Escalable
+
+Es la opción MEJOR para compartir sin complicaciones.
+
+═════════════════════════════════════════════════════════════════════════════════
+
+COMPARATIVA RÁPIDA
+─────────────────────────────────────────────────────────────────────────────────
+
+                    | Ngrok    | Vercel   | Servidor Propio
+─────────────────────────────────────────────────────────────────────────────
+Costo               | Gratis   | GRATIS   | $5-20/mes
+Tiempo setup        | 5 min    | 30 min   | 1 hora
+URL permanente      | ❌       | ✅       | ✅
+24/7 disponible     | ❌       | ✅       | ✅
+Fácil de usar       | ✅       | ✅       | ❌
+Profesional         | ❌       | ✅       | ✅
+
+═════════════════════════════════════════════════════════════════════════════════
+
+CÓMO COMPARTIR LA URL FINAL
+─────────────────────────────────────────────────────────────────────────────────
+
+Una vez que tengas tu URL (ej: https://casal-viral-shorts.vercel.app)
+
+Puedes compartirla por:
+
+📱 WhatsApp:
+   "Hola, aquí está la herramienta de Shorts: 
+    https://casal-viral-shorts.vercel.app"
+
+📧 Email:
+   Subject: "Generador de Shorts Virales - CASAL ANDALUZ"
+   Body: "Accede aquí: https://casal-viral-shorts.vercel.app"
+
+🔗 Redes Sociales:
+   "Nuevo: Generador de Shorts Virales 
+    Crea contenido para Instagram y Facebook en 1 minuto
+    https://casal-viral-shorts.vercel.app"
+
+👥 Grupos/Comunidades:
+   Pega el link y explica brevemente
+
+📋 Documento/Portafolio:
+   Incluye el link como proyecto destacado
+
+═════════════════════════════════════════════════════════════════════════════════
+
+¿LISTA PARA EMPEZAR?
+─────────────────────────────────────────────────────────────────────────────────
+
+AHORA MISMO:
+  1. Abre: https://github.com
+  2. Crea cuenta (si no tienes)
+  3. Sigue OPCIÓN 2: VERCEL
+  4. En 30 minutos, tu app estará en internet
+
+O SI QUIERES DEMO RÁPIDA:
+  1. Descarga Ngrok
+  2. Sigue OPCIÓN 1
+  3. En 5 minutos, tienes URL de demo
+
+═════════════════════════════════════════════════════════════════════════════════
+
+PREGUNTAS FRECUENTES
+─────────────────────────────────────────────────────────────────────────────────
+
+P: ¿Puedo cambiar el nombre de la URL?
+R: En Vercel sí. Ve a Settings → Domains y cambia a un subdominio custom
+
+P: ¿Otros usuarios pueden guardar datos?
+R: En esta versión, no (todo es en navegador). Si quieres base de datos, necesitas servidor
+
+P: ¿Cuántos usuarios simultáneos soporta?
+R: Vercel soporta miles. Sin problemas.
+
+P: ¿Puedo meter mi dominio propio?
+R: Sí, en Vercel Settings → Domains
+
+P: ¿Se actualizan los cambios automáticamente?
+R: Sí. Haces push a GitHub → Vercel detecta → Redeploy automático
+
+═════════════════════════════════════════════════════════════════════════════════
+
+PRÓXIMO PASO: ELIGE UNA OPCIÓN Y ¡COMIENZA!
+
+═════════════════════════════════════════════════════════════════════════════════
